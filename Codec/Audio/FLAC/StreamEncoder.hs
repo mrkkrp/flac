@@ -36,10 +36,6 @@ module Codec.Audio.FLAC.StreamEncoder
   )
 where
 
-import Codec.Audio.FLAC.StreamEncoder.Internal
-import Codec.Audio.FLAC.StreamEncoder.Internal.Helpers
-import Codec.Audio.FLAC.StreamEncoder.Internal.Types
-import Codec.Audio.FLAC.Util
 import Codec.Audio.Wave
 import Control.Exception
 import Control.Monad
@@ -48,6 +44,11 @@ import Data.Bool (bool)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Word
 import System.Directory
+
+import Codec.Audio.FLAC.StreamEncoder.Internal
+import Codec.Audio.FLAC.StreamEncoder.Internal.Helpers
+import Codec.Audio.FLAC.StreamEncoder.Internal.Types
+import Codec.Audio.FLAC.Util
 
 -- | Parameters of the stream encoder. Note that the 'encoderCompression'
 -- parameter influences a number of other parameters on its own as specified
@@ -141,7 +142,7 @@ defaultEncoderSettings =
 --     * Supported values for bits per sample are 4–24 inclusive.
 --     * Acceptable sample rate lies in the range 1–655350 inclusive.
 encodeFlac ::
-  (MonadIO m) =>
+  MonadIO m =>
   -- | Encoder settings
   EncoderSettings ->
   -- | File to encode

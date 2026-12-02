@@ -58,9 +58,6 @@ module Codec.Audio.FLAC.Metadata.Internal.Level2Interface.Helpers
   )
 where
 
-import Codec.Audio.FLAC.Metadata.Internal.Object
-import Codec.Audio.FLAC.Metadata.Internal.Types
-import Codec.Audio.FLAC.Util
 import Control.Monad
 import Control.Monad.Catch
 import Data.Bool (bool)
@@ -80,6 +77,10 @@ import Data.Word
 import Foreign
 import Foreign.C.String
 import Foreign.C.Types
+
+import Codec.Audio.FLAC.Metadata.Internal.Object
+import Codec.Audio.FLAC.Metadata.Internal.Types
+import Codec.Audio.FLAC.Util
 
 ----------------------------------------------------------------------------
 -- Stream info
@@ -355,7 +356,7 @@ getCueSheetTrack block n = do
       then throwM (MetaInvalidCueSheet "Cannot read CUE track without indices")
       else do
         hasPregap <- c_get_cue_sheet_track_has_pregap_index block n
-        let pregapOne :: (Num a) => a
+        let pregapOne :: Num a => a
             pregapOne = if hasPregap then 1 else 0
             range =
               if numIndices > pregapOne
@@ -387,7 +388,8 @@ foreign import ccall unsafe "FLAC__metadata_get_cue_sheet_track_preemphasis"
 foreign import ccall unsafe "FLAC__metadata_get_cue_sheet_track_num_indices"
   c_get_cue_sheet_track_num_indices :: Metadata -> Word8 -> IO Word8
 
-foreign import ccall unsafe "FLAC__metadata_get_cue_sheet_track_has_pregap_index"
+foreign import ccall unsafe
+  "FLAC__metadata_get_cue_sheet_track_has_pregap_index"
   c_get_cue_sheet_track_has_pregap_index :: Metadata -> Word8 -> IO Bool
 
 foreign import ccall unsafe "FLAC__metadata_get_cue_sheet_track_index"
@@ -441,7 +443,7 @@ setCueSheetTrack block CueTrack{..} n n' = do
     c_set_cue_sheet_track_isrc block n isrcPtr (fromIntegral isrcSize)
   c_set_cue_sheet_track_audio block n cueTrackAudio
   c_set_cue_sheet_track_pre_emphasis block n cueTrackPreEmphasis
-  let pregapOne :: (Num a) => a
+  let pregapOne :: Num a => a
       pregapOne = if isJust cueTrackPregapIndex then 1 else 0
       numIndices = fromIntegral (NE.length cueTrackIndices + pregapOne)
   goodOutcome <- objectCueSheetTrackResizeIndices block n numIndices
@@ -469,7 +471,8 @@ foreign import ccall unsafe "FLAC__metadata_set_cue_sheet_track_pre_emphasis"
   c_set_cue_sheet_track_pre_emphasis :: Metadata -> Word8 -> Bool -> IO ()
 
 foreign import ccall unsafe "FLAC__metadata_set_cue_sheet_track_index"
-  c_set_cue_sheet_track_index :: Metadata -> Word8 -> Word8 -> Word8 -> Word64 -> IO ()
+  c_set_cue_sheet_track_index ::
+    Metadata -> Word8 -> Word8 -> Word8 -> Word64 -> IO ()
 
 ----------------------------------------------------------------------------
 -- Picture

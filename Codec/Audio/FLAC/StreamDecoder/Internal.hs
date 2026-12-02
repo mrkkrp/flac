@@ -22,11 +22,12 @@ module Codec.Audio.FLAC.StreamDecoder.Internal
   )
 where
 
-import Codec.Audio.FLAC.StreamDecoder.Internal.Types
-import Codec.Audio.FLAC.Util
 import Control.Monad.Catch
 import Data.Word
 import Foreign.C.Types
+
+import Codec.Audio.FLAC.StreamDecoder.Internal.Types
+import Codec.Audio.FLAC.Util
 
 -- | Create and use a 'Decoder'. The decoder is guaranteed to be freed even
 -- in the case of exception.

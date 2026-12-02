@@ -27,14 +27,15 @@ module Codec.Audio.FLAC.Metadata.Internal.Object
   )
 where
 
-import Codec.Audio.FLAC.Metadata.Internal.Types
-import Codec.Audio.FLAC.Util
 import Data.ByteString (ByteString)
 import Data.ByteString.Unsafe qualified as B
 import Data.Text (Text)
 import Foreign
 import Foreign.C.String
 import Foreign.C.Types
+
+import Codec.Audio.FLAC.Metadata.Internal.Types
+import Codec.Audio.FLAC.Util
 
 -- | Create a new metadata object given its type.
 objectNew :: MetadataType -> IO (Maybe Metadata)
@@ -79,8 +80,10 @@ objectCueSheetTrackResizeIndices :: Metadata -> Word8 -> Word8 -> IO Bool
 objectCueSheetTrackResizeIndices block n i =
   c_object_cuesheet_track_resize_indices block (fromIntegral n) (fromIntegral i)
 
-foreign import ccall unsafe "FLAC__metadata_object_cuesheet_track_resize_indices"
-  c_object_cuesheet_track_resize_indices :: Metadata -> CUInt -> CUInt -> IO Bool
+foreign import ccall unsafe
+  "FLAC__metadata_object_cuesheet_track_resize_indices"
+  c_object_cuesheet_track_resize_indices ::
+    Metadata -> CUInt -> CUInt -> IO Bool
 
 -- | Check a CUE sheet to see if it conforms to the FLAC specification. If
 -- something is wrong, the explanation is returned in 'Just', otherwise

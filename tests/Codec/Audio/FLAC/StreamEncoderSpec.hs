@@ -2,8 +2,6 @@
 
 module Codec.Audio.FLAC.StreamEncoderSpec (spec) where
 
-import Codec.Audio.FLAC.StreamDecoder
-import Codec.Audio.FLAC.StreamEncoder
 import Codec.Audio.Wave
 import Control.Monad
 import Data.ByteString (ByteString)
@@ -13,6 +11,9 @@ import System.FilePath
 import System.IO
 import System.IO.Temp (withSystemTempDirectory)
 import Test.Hspec
+
+import Codec.Audio.FLAC.StreamDecoder
+import Codec.Audio.FLAC.StreamEncoder
 
 spec :: Spec
 spec =
@@ -48,7 +49,7 @@ spec =
 
 newtype Blind a = Blind a
 
-instance (Eq a) => Eq (Blind a) where
+instance Eq a => Eq (Blind a) where
   (Blind x) == (Blind y) = x == y
 
 instance Show (Blind a) where

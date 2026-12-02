@@ -17,7 +17,6 @@ module Codec.Audio.FLAC.StreamEncoder.Internal.Helpers
   )
 where
 
-import Codec.Audio.FLAC.StreamEncoder.Internal.Types
 import Data.ByteString (ByteString)
 import Data.ByteString.Builder qualified as BU
 import Data.ByteString.Lazy qualified as BL
@@ -27,6 +26,8 @@ import Data.List.NonEmpty qualified as NE
 import Data.Word (Word64)
 import Foreign.C.String
 import Numeric.Natural
+
+import Codec.Audio.FLAC.StreamEncoder.Internal.Types
 
 -- | Encode given input file, return 'False' in case of failure.
 encoderProcessHelper ::
@@ -82,13 +83,25 @@ renderApodizationSpec =
     f (PartialTukey n (Just (ov, Nothing))) =
       "partial_tukey(" <> natDec n <> "/" <> BU.doubleDec ov <> ")"
     f (PartialTukey n (Just (ov, Just p))) =
-      "partial_tukey(" <> natDec n <> "/" <> BU.doubleDec ov <> "/" <> BU.doubleDec p <> ")"
+      "partial_tukey("
+        <> natDec n
+        <> "/"
+        <> BU.doubleDec ov
+        <> "/"
+        <> BU.doubleDec p
+        <> ")"
     f (PunchoutTukey n Nothing) =
       "punchout_tukey(" <> natDec n <> ")"
     f (PunchoutTukey n (Just (ov, Nothing))) =
       "punchout_tukey(" <> natDec n <> "/" <> BU.doubleDec ov <> ")"
     f (PunchoutTukey n (Just (ov, Just p))) =
-      "punchout_tukey(" <> natDec n <> "/" <> BU.doubleDec ov <> "/" <> BU.doubleDec p <> ")"
+      "punchout_tukey("
+        <> natDec n
+        <> "/"
+        <> BU.doubleDec ov
+        <> "/"
+        <> BU.doubleDec p
+        <> ")"
     f Welch = "welch"
     natDec :: Natural -> BU.Builder
     natDec = BU.integerDec . fromIntegral

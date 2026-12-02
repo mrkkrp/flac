@@ -2,9 +2,6 @@
 
 module Codec.Audio.FLAC.MetadataSpec (spec) where
 
-import Codec.Audio.FLAC.Metadata hiding (runFlacMeta)
-import Codec.Audio.FLAC.Metadata qualified as Flac
-import Codec.Audio.FLAC.Metadata.CueSheet
 import Codec.Audio.Wave
 import Control.Monad
 import Control.Monad.IO.Class (MonadIO (..))
@@ -19,6 +16,10 @@ import System.IO
 import System.IO.Temp (withSystemTempFile)
 import Test.Hspec hiding (shouldBe, shouldReturn)
 import Test.Hspec qualified as Hspec
+
+import Codec.Audio.FLAC.Metadata hiding (runFlacMeta)
+import Codec.Audio.FLAC.Metadata qualified as Flac
+import Codec.Audio.FLAC.Metadata.CueSheet
 
 -- TODO How to share the same sandbox between several subsequent tests? This
 -- would allow for more precise labelling.
@@ -98,7 +99,11 @@ spec = around withSandbox $ do
         Application "bobo" =-> Just "bobo"
         getMetaChain
           `shouldReturn` StreamInfoBlock
-            :| [ApplicationBlock, ApplicationBlock, VorbisCommentBlock, PaddingBlock]
+            :| [ ApplicationBlock,
+                 ApplicationBlock,
+                 VorbisCommentBlock,
+                 PaddingBlock
+               ]
         isMetaChainModified `shouldReturn` True
       -- Can read it back.
       runFlacMeta def path . checkNoMod $ do
@@ -257,7 +262,8 @@ spec = around withSandbox $ do
         let m =
               runFlacMeta def path $
                 CueSheet =-> Just invalidCueSheet{cueIsCd = True}
-            leadInError = "CD-DA cue sheet must have a lead-in length of at least 2 seconds"
+            leadInError =
+              "CD-DA cue sheet must have a lead-in length of at least 2 seconds"
         m `shouldThrow` (== MetaInvalidCueSheet leadInError)
     context "when the CUE sheet is not for a CD" $
       it "does not find anything bad in given CUE sheet" $ \path ->
@@ -289,7 +295,8 @@ spec = around withSandbox $ do
       let m =
             runFlacMeta def path $
               Picture ptype =-> Just invalidPicture
-          mimeTypeError = "MIME type string must contain only printable ASCII characters (0x20-0x7e)"
+          mimeTypeError =
+            "MIME type string must contain only printable ASCII characters (0x20-0x7e)"
       m `shouldThrow` (== MetaInvalidPicture mimeTypeError)
     it (show ptype ++ " is set/read/deleted correctly") $ \path -> do
       -- Can set a picture.
@@ -412,7 +419,9 @@ checkNoMod m = do
 -- | MD5 sum of uncompressed audio data of the unmodified sample we use in
 -- these tests.
 refMD5Sum :: ByteString
-refMD5Sum = B.pack [89, 191, 106, 236, 125, 27, 65, 161, 78, 138, 172, 153, 91, 60, 42, 109]
+refMD5Sum =
+  B.pack
+    [89, 191, 106, 236, 125, 27, 65, 161, 78, 138, 172, 153, 91, 60, 42, 109]
 
 -- | The sequence of metadata blocks as they appear in the unmodified sample
 -- we use in these tests.
