@@ -37,8 +37,6 @@ module Codec.Audio.FLAC.StreamEncoder.Internal
   )
 where
 
-import Codec.Audio.FLAC.StreamEncoder.Internal.Types
-import Codec.Audio.FLAC.Util
 import Control.Monad.Catch
 import Data.ByteString (ByteString)
 import Data.ByteString qualified as B
@@ -46,6 +44,9 @@ import Data.Void
 import Foreign
 import Foreign.C.String
 import Foreign.C.Types
+
+import Codec.Audio.FLAC.StreamEncoder.Internal.Types
+import Codec.Audio.FLAC.Util
 
 -- | Create and use an 'Encoder'. The encoder is guaranteed to be freed even
 -- in the case of exception.
@@ -176,7 +177,8 @@ foreign import ccall unsafe "FLAC__stream_encoder_set_do_qlp_coeff_prec_search"
 encoderSetDoExhaustiveModelSearch :: Encoder -> Bool -> IO Bool
 encoderSetDoExhaustiveModelSearch = c_encoder_set_do_exhaustive_model_search
 
-foreign import ccall unsafe "FLAC__stream_encoder_set_do_exhaustive_model_search"
+foreign import ccall unsafe
+  "FLAC__stream_encoder_set_do_exhaustive_model_search"
   c_encoder_set_do_exhaustive_model_search :: Encoder -> Bool -> IO Bool
 
 -- | Set the minimum partition order to search when coding the residual.
@@ -184,7 +186,8 @@ encoderSetMinResidualPartitionOrder :: Encoder -> Word32 -> IO Bool
 encoderSetMinResidualPartitionOrder encoder value =
   c_encoder_set_min_residual_partition_order encoder (fromIntegral value)
 
-foreign import ccall unsafe "FLAC__stream_encoder_set_min_residual_partition_order"
+foreign import ccall unsafe
+  "FLAC__stream_encoder_set_min_residual_partition_order"
   c_encoder_set_min_residual_partition_order :: Encoder -> CUInt -> IO Bool
 
 -- | Set the maximum partition order to search when coding the residual.
@@ -192,7 +195,8 @@ encoderSetMaxResidualPartitionOrder :: Encoder -> Word32 -> IO Bool
 encoderSetMaxResidualPartitionOrder encoder value =
   c_encoder_set_max_residual_partition_order encoder (fromIntegral value)
 
-foreign import ccall unsafe "FLAC__stream_encoder_set_max_residual_partition_order"
+foreign import ccall unsafe
+  "FLAC__stream_encoder_set_max_residual_partition_order"
   c_encoder_set_max_residual_partition_order :: Encoder -> CUInt -> IO Bool
 
 -- | Set an estimate of the total samples that will be encoded. This is

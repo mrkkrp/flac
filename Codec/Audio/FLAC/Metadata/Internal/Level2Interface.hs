@@ -33,12 +33,13 @@ module Codec.Audio.FLAC.Metadata.Internal.Level2Interface
   )
 where
 
-import Codec.Audio.FLAC.Metadata.Internal.Types
-import Codec.Audio.FLAC.Util
 import Control.Monad.Catch
 import Control.Monad.IO.Class (MonadIO (..))
 import Foreign.C.String
 import Foreign.C.Types
+
+import Codec.Audio.FLAC.Metadata.Internal.Types
+import Codec.Audio.FLAC.Util
 
 ----------------------------------------------------------------------------
 -- Chain

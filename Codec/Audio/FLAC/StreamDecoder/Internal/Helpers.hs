@@ -15,12 +15,13 @@ module Codec.Audio.FLAC.StreamDecoder.Internal.Helpers
   )
 where
 
-import Codec.Audio.FLAC.StreamDecoder.Internal.Types
-import Codec.Audio.FLAC.Util
 import Data.Void
 import Foreign
 import Foreign.C.String
 import Foreign.C.Types
+
+import Codec.Audio.FLAC.StreamDecoder.Internal.Types
+import Codec.Audio.FLAC.Util
 
 -- | Initialize decoder to decode FLAC file and register buffer where
 -- decoded audio data will go (which must be big enough). Return

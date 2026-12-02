@@ -36,11 +36,6 @@ module Codec.Audio.FLAC.StreamDecoder
   )
 where
 
-import Codec.Audio.FLAC.Metadata
-import Codec.Audio.FLAC.StreamDecoder.Internal
-import Codec.Audio.FLAC.StreamDecoder.Internal.Helpers
-import Codec.Audio.FLAC.StreamDecoder.Internal.Types
-import Codec.Audio.FLAC.Util
 import Codec.Audio.Wave
 import Control.Exception
 import Control.Monad
@@ -51,6 +46,12 @@ import Data.IORef
 import Foreign
 import System.Directory
 import System.IO
+
+import Codec.Audio.FLAC.Metadata
+import Codec.Audio.FLAC.StreamDecoder.Internal
+import Codec.Audio.FLAC.StreamDecoder.Internal.Helpers
+import Codec.Audio.FLAC.StreamDecoder.Internal.Types
+import Codec.Audio.FLAC.Util
 
 -- | Parameters of the stream decoder.
 data DecoderSettings = DecoderSettings
@@ -81,7 +82,7 @@ defaultDecoderSettings =
 -- 'DecoderException' is thrown when the underlying FLAC decoder reports a
 -- problem.
 decodeFlac ::
-  (MonadIO m) =>
+  MonadIO m =>
   -- | Decoder settings
   DecoderSettings ->
   -- | File to decode
