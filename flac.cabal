@@ -35,7 +35,28 @@ flag dev
   default: False
   manual: True
 
+common shared
+  default-language: GHC2021
+  build-depends:
+    base >=4.15 && <5,
+    bytestring >=0.2 && <0.13,
+    directory >=1.2.2 && <1.4,
+    filepath >=1.2 && <1.6,
+    vector >=0.10 && <0.14,
+    wave >=0.1.2 && <0.3,
+
+  if flag(dev)
+    ghc-options:
+      -Wall
+      -Werror
+      -Wredundant-constraints
+      -Wpartial-fields
+      -Wunused-packages
+      -haddock
+      -Winvalid-haddock
+
 library
+  import: shared
   exposed-modules:
     Codec.Audio.FLAC.Metadata
     Codec.Audio.FLAC.Metadata.CueSheet
@@ -61,35 +82,19 @@ library
     Codec.Audio.FLAC.StreamEncoder.Internal.Types
     Codec.Audio.FLAC.Util
 
-  default-language: GHC2021
   extra-libraries: FLAC
   include-dirs: cbits
   build-depends:
-    base >=4.15 && <5,
-    bytestring >=0.2 && <0.13,
     containers >=0.5 && <0.9,
-    directory >=1.2.2 && <1.4,
     exceptions >=0.6 && <0.11,
-    filepath >=1.2 && <1.6,
     mtl >=2 && <3,
     text >=0.2 && <2.2,
-    vector >=0.10 && <0.14,
-    wave >=0.1.2 && <0.3,
-
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
 
   if impl(ghc >=9.8)
     ghc-options: -Wno-x-partial
 
 test-suite tests
+  import: shared
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   build-tool-depends: hspec-discover:hspec-discover >=2 && <3
@@ -98,26 +103,10 @@ test-suite tests
     Codec.Audio.FLAC.MetadataSpec
     Codec.Audio.FLAC.StreamEncoderSpec
 
-  default-language: GHC2021
   build-depends:
-    base >=4.15 && <5,
-    bytestring >=0.2 && <0.13,
-    directory >=1.2.2 && <1.4,
-    filepath >=1.2 && <1.6,
     flac,
     hspec >=2 && <3,
     temporary >=1.1 && <1.4,
-    vector >=0.10 && <0.14,
-    wave >=0.1.2 && <0.3,
 
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
+  if !flag(dev)
     ghc-options: -Wall
