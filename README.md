@@ -1,10 +1,9 @@
 # FLAC for Haskell
 
-[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](http://opensource.org/licenses/BSD-3-Clause)
+[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](https://opensource.org/licenses/BSD-3-Clause)
 [![Hackage](https://img.shields.io/hackage/v/flac.svg?style=flat)](https://hackage.haskell.org/package/flac)
-[![Stackage Nightly](http://stackage.org/package/flac/badge/nightly)](http://stackage.org/nightly/package/flac)
-[![Stackage LTS](http://stackage.org/package/flac/badge/lts)](http://stackage.org/lts/package/flac)
-[![CI](https://github.com/mrkkrp/flac/actions/workflows/ci.yaml/badge.svg)](https://github.com/mrkkrp/flac/actions/workflows/ci.yaml)
+[![Stackage Nightly](https://www.stackage.org/package/flac/badge/nightly)](https://www.stackage.org/nightly/package/flac)
+[![Stackage LTS](https://www.stackage.org/package/flac/badge/lts)](https://www.stackage.org/lts/package/flac)
 
 * [Aims of the project](#aims-of-the-project)
 * [Motivation](#motivation)
